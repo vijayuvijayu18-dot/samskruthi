@@ -72,15 +72,6 @@ app.use('/api/places', placeRoutes);
 app.use('/api/explore', exploreRoutes);
 app.use('/api/upload', uploadRoutes);
 
-// Serve frontend build in production
-const distPath = path.join(__dirname, '../dist');
-app.use(express.static(distPath));
-
-// For all non-API routes, serve React index.html for client-side routing
-app.get('*', (req, res) => {
-  res.sendFile(path.join(distPath, 'index.html'));
-});
-
 if (!process.env.VERCEL) {
   app.listen(PORT, () => {
     console.log(`🏛️  SAMSKRUTHI Backend Server running on port ${PORT}`);
