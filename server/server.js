@@ -81,8 +81,12 @@ app.get('*', (req, res) => {
   res.sendFile(path.join(distPath, 'index.html'));
 });
 
-app.listen(PORT, () => {
-  console.log(`🏛️  SAMSKRUTHI Backend Server running on port ${PORT}`);
-  console.log(`⚡ Connected to Turso Cloud Database: libsql://samskruthi-uvijay.aws-ap-south-1.turso.io`);
-  console.log(`🔗 API Base: /api (Port ${PORT})`);
-});
+if (!process.env.VERCEL) {
+  app.listen(PORT, () => {
+    console.log(`🏛️  SAMSKRUTHI Backend Server running on port ${PORT}`);
+    console.log(`⚡ Connected to Turso Cloud Database: libsql://samskruthi-uvijay.aws-ap-south-1.turso.io`);
+    console.log(`🔗 API Base: /api (Port ${PORT})`);
+  });
+}
+
+export default app;
